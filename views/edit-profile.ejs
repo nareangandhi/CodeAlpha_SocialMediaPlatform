@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile - CodeAlpha Social</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <h2>CodeAlpha Social</h2>
+
+        <div>
+            <a href="/home">🏠 Home</a>
+            <a href="/profile">👤 Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </div>
+
+
+    <!-- EDIT PROFILE -->
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>✏️ Edit Profile</h2>
+
+            <hr>
+
+            <form
+                action="/edit-profile"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <!-- Profile Picture -->
+
+                <label>
+                    <strong>Profile Picture</strong>
+                </label>
+
+                <br><br>
+
+                <input
+                    type="file"
+                    name="profile_image"
+                    accept="image/*"
+                >
+
+                <br><br>
+
+                <!-- Username -->
+
+                <label>
+                    <strong>Username</strong>
+                </label>
+
+                <br><br>
+
+                <input
+                    type="text"
+                    name="username"
+                    value="<%= user.username %>"
+                    required
+                >
+
+                <br><br>
+
+                <!-- Bio -->
+
+                <label>
+                    <strong>Bio</strong>
+                </label>
+
+                <br><br>
+
+                <textarea
+                    name="bio"
+                    rows="5"
+                    placeholder="Tell something about yourself..."
+                ><%= user.bio || "" %></textarea>
+
+                <br><br>
+
+                <!-- Save Button -->
+
+                <button type="submit">
+                    💾 Save Changes
+                </button>
+
+                <a href="/profile">
+                    <button type="button">
+                        Cancel
+                    </button>
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - CodeAlpha Social</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <h2>CodeAlpha Social</h2>
+
+        <div>
+            <a href="/home">🏠 Home</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </div>
+
+
+    <!-- PROFILE -->
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>👤 My Profile</h2>
+
+            <hr>
+
+
+            <!-- PROFILE PICTURE -->
+
+            <div style="text-align:center;">
+
+                <% if (user.profile_image) { %>
+
+                    <img
+                        src="/uploads/<%= user.profile_image %>"
+                        alt="Profile Picture"
+                        style="
+                            width:120px;
+                            height:120px;
+                            border-radius:50%;
+                            object-fit:cover;
+                            display:block;
+                            margin:30px auto 20px auto;
+                        "
+                    >
+
+                <% } else { %>
+
+                    <div style="
+                        width:120px;
+                        height:120px;
+                        border-radius:50%;
+                        background:#1877f2;
+                        color:white;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        font-size:45px;
+                        margin:30px auto 20px auto;
+                    ">
+                        👤
+                    </div>
+
+                <% } %>
+
+            </div>
+
+
+            <!-- USERNAME -->
+
+            <h2 style="
+                text-align:center;
+                margin:10px 0 25px 0;
+            ">
+                <%= user.username %>
+            </h2>
+
+
+            <!-- EMAIL -->
+
+            <div style="
+                margin-bottom:15px;
+                font-size:18px;
+            ">
+
+                <strong>📧 Email:</strong>
+
+                <span>
+                    <%= user.email %>
+                </span>
+
+            </div>
+
+
+           <!-- BIO -->
+
+<div style="
+    margin-bottom:25px;
+    font-size:18px;
+">
+
+    <strong>📝 Bio:</strong>
+
+    <span>
+        <%= user.bio || "No bio added yet." %>
+    </span>
+
+</div>
+
+
+            <!-- EDIT BUTTON -->
+
+            <div style="text-align:center;">
+
+                <a href="/edit-profile">
+                    <button type="button">
+                        ✏️ Edit Profile
+                    </button>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

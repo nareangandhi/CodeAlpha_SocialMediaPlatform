@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Friends - CodeAlpha Social</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION BAR
+    ========================== -->
+
+    <div class="navbar">
+
+        <h2>CodeAlpha Social</h2>
+
+        <div>
+
+            <a href="/home">
+                🏠 Home
+            </a>
+
+            <a href="/users">
+                🔍 Find Users
+            </a>
+
+            <a href="/friend-requests">
+                🤝 Requests
+            </a>
+
+            <a href="/friends">
+                👥 Friends
+            </a>
+
+            <a href="/profile">
+                👤 Profile
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         FRIENDS
+    ========================== -->
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>👥 My Friends</h2>
+
+            <hr>
+
+
+            <% if (friends.length === 0) { %>
+
+                <p>
+                    You don't have any friends yet.
+                </p>
+
+                <br>
+
+                <a href="/users">
+                    <button type="button">
+                        🔍 Find Users
+                    </button>
+                </a>
+
+            <% } else { %>
+
+
+                <% friends.forEach(friend => { %>
+
+                    <div style="
+                        border:1px solid #ddd;
+                        padding:15px;
+                        margin-bottom:15px;
+                        border-radius:10px;
+                    ">
+
+                        <!-- Friend Profile Picture -->
+
+                        <% if (friend.profile_image) { %>
+
+                            <img
+                                src="/uploads/<%= friend.profile_image %>"
+                                alt="Profile Picture"
+                                style="
+                                    width:60px;
+                                    height:60px;
+                                    border-radius:50%;
+                                    object-fit:cover;
+                                    vertical-align:middle;
+                                    margin-right:10px;
+                                "
+                            >
+
+                        <% } else { %>
+
+                            <span style="
+                                display:inline-flex;
+                                width:60px;
+                                height:60px;
+                                border-radius:50%;
+                                background:#1877f2;
+                                color:white;
+                                align-items:center;
+                                justify-content:center;
+                                font-size:25px;
+                                vertical-align:middle;
+                                margin-right:10px;
+                            ">
+                                👤
+                            </span>
+
+                        <% } %>
+
+
+                        <!-- Friend Username -->
+
+                        <strong>
+
+                            <a
+                                href="/friend-profile/<%= friend.id %>"
+                                style="
+                                    text-decoration:none;
+                                    color:inherit;
+                                "
+                            >
+                                <%= friend.username %>
+                            </a>
+
+                        </strong>
+
+
+                        <!-- Friend Email -->
+
+                        <p>
+                            📧 <%= friend.email %>
+                        </p>
+
+
+                        <!-- Remove Friend -->
+
+                        <form
+                            action="/remove-friend/<%= friend.id %>"
+                            method="POST"
+                            onsubmit="return confirm('Are you sure you want to remove <%= friend.username %> from your friends?');"
+                        >
+
+                            <button
+                                type="submit"
+                                style="
+                                    background:#dc3545;
+                                    color:white;
+                                    border:none;
+                                    padding:8px 14px;
+                                    border-radius:6px;
+                                    cursor:pointer;
+                                "
+                            >
+                                ❌ Remove Friend
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                <% }) %>
+
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

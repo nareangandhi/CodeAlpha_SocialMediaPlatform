@@ -1,0 +1,711 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #e9ece9;
+    color: #242424;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   AUTH PAGE BACKGROUND
+========================= */
+
+
+  .auth-page {
+    min-height: 100vh;
+    background: #252925;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    background: #202321;
+    color: white;
+
+    padding: 16px 45px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+
+/* =========================
+   CODEALPHA SOCIAL
+========================= */
+
+.navbar .brand {
+    color: #ffffff;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    margin: 0;
+
+    white-space: nowrap;
+}
+
+
+/* =========================
+   NAVIGATION LINKS
+========================= */
+
+.navbar > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar a {
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 8px 11px;
+
+    border-radius: 6px;
+
+    transition: 0.2s ease;
+}
+
+.navbar a:hover {
+    background: #343834;
+    color: #dce8dd;
+}
+
+
+/* =========================
+   FRIEND REQUEST BADGE
+========================= */
+
+.notification-badge {
+    background: #c0392b;
+
+    color: white;
+
+    border-radius: 50%;
+
+    padding: 2px 7px;
+
+    font-size: 11px;
+
+    margin-left: 4px;
+
+    font-weight: bold;
+
+    display: inline-block;
+
+    min-width: 18px;
+
+    text-align: center;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: 680px;
+    max-width: 94%;
+
+    margin: 35px auto;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card,
+.post {
+    background: #ffffff;
+
+    padding: 22px;
+
+    margin-bottom: 22px;
+
+    border-radius: 13px;
+
+    border: 1px solid #dfe2df;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.06);
+
+    transition: 0.2s ease;
+}
+
+.card:hover,
+.post:hover {
+    box-shadow:
+        0 7px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   HEADINGS
+========================= */
+
+h1,
+h2,
+h3 {
+    color: #242424;
+}
+
+.card h3 {
+    margin-bottom: 16px;
+}
+
+.post h3 {
+    margin-bottom: 12px;
+}
+
+
+/* =========================
+   TEXTAREA
+========================= */
+
+textarea {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    border: 1px solid #d2d6d2;
+
+    border-radius: 9px;
+
+    resize: vertical;
+
+    font-size: 15px;
+
+    background: #fafbfa;
+
+    color: #242424;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+textarea:focus {
+    background: #ffffff;
+
+    border-color: #68746a;
+
+    box-shadow:
+        0 0 0 3px rgba(70, 85, 73, 0.10);
+}
+
+
+/* =========================
+   FILE UPLOAD
+========================= */
+
+input[type="file"] {
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px dashed #b8beb9;
+
+    border-radius: 8px;
+
+    background: #f8f9f8;
+
+    cursor: pointer;
+
+    font-size: 14px;
+}
+
+input[type="file"]:hover {
+    border-color: #68746a;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    background: #3f6849;
+
+    color: white;
+
+    border: none;
+
+    padding: 10px 18px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: #31543a;
+
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================
+   POST CONTENT
+========================= */
+
+.post p {
+    margin-bottom: 12px;
+
+    line-height: 1.6;
+
+    color: #3f4340;
+
+    word-wrap: break-word;
+}
+
+
+/* =========================
+   POST IMAGE
+========================= */
+
+.post img {
+    max-width: 100%;
+
+    border-radius: 10px;
+
+    display: block;
+
+    margin: 12px auto;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   LIKE
+========================= */
+
+.like {
+    color: #3f6849;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    padding: 6px 8px;
+
+    border-radius: 6px;
+
+    display: inline-block;
+
+    transition: 0.2s ease;
+}
+
+.like:hover {
+    background: #edf2ed;
+
+    color: #31543a;
+}
+
+
+/* =========================
+   COMMENT INPUT
+========================= */
+
+input[type="text"] {
+    padding: 11px 13px;
+
+    border: 1px solid #d2d6d2;
+
+    border-radius: 8px;
+
+    width: 70%;
+
+    outline: none;
+
+    background: #fafbfa;
+
+    transition: 0.2s ease;
+}
+
+input[type="text"]:focus {
+    background: #ffffff;
+
+    border-color: #68746a;
+
+    box-shadow:
+        0 0 0 3px rgba(70, 85, 73, 0.08);
+}
+
+
+/* =========================
+   COMMENTS
+========================= */
+
+.comment {
+    background: #f1f3f1;
+
+    padding: 12px 14px;
+
+    margin-top: 10px;
+
+    border-radius: 8px;
+
+    border-left: 3px solid #68746a;
+}
+
+.comment strong {
+    color: #3f6849;
+
+    font-size: 14px;
+}
+
+.comment p {
+    margin: 5px 0;
+
+    font-size: 14px;
+
+    color: #3f4340;
+}
+
+.comment small {
+    color: #777d78;
+}
+
+
+/* =========================
+   POST DATE
+========================= */
+
+.post small {
+    color: #777d78;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   HORIZONTAL LINE
+========================= */
+
+hr {
+    border: none;
+
+    border-top: 1px solid #e1e4e1;
+
+    margin: 20px 0;
+}
+
+
+/* =========================
+   LOGIN / REGISTER BOX
+========================= */
+
+.auth-container {
+    width: 410px;
+
+    max-width: 92%;
+
+    background: #ffffff;
+
+    padding: 35px;
+
+    border-radius: 14px;
+
+    border: 1px solid #dfe2df;
+
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+.auth-container h2 {
+    text-align: center;
+
+    margin-bottom: 28px;
+
+    color: #242424;
+
+    font-size: 25px;
+}
+
+.auth-container input {
+    width: 100%;
+
+    padding: 13px;
+
+    margin-bottom: 16px;
+
+    border: 1px solid #d2d6d2;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 14px;
+
+    background: #fafbfa;
+}
+
+.auth-container input:focus {
+    background: white;
+
+    border-color: #68746a;
+
+    box-shadow:
+        0 0 0 3px rgba(70, 85, 73, 0.08);
+}
+
+.auth-container button {
+    width: 100%;
+
+    padding: 12px;
+}
+
+.auth-container p {
+    text-align: center;
+
+    margin-top: 18px;
+
+    color: #6b716c;
+
+    font-size: 14px;
+}
+
+.auth-container a {
+    color: #3f6849;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+.auth-container a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   AUTH BRAND
+========================= */
+
+.auth-brand {
+    text-align: center;
+
+    color: #242424;
+
+    font-size: 18px;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================
+   AUTH SUBTITLE
+========================= */
+
+.auth-subtitle {
+    text-align: center;
+
+    color: #6b716c;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   AUTH LABELS
+========================= */
+
+.auth-container label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #242424;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* =========================
+   AUTH FOOTER
+========================= */
+
+.auth-footer {
+    text-align: center;
+
+    margin-top: 18px;
+}
+
+.auth-footer a {
+    color: #3f6849;
+
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   IMAGES
+========================= */
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+a {
+    transition: 0.2s ease;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 14px 15px;
+
+        flex-direction: column;
+
+        gap: 12px;
+
+        text-align: center;
+    }
+
+    .navbar .brand {
+        font-size: 20px;
+    }
+
+    .navbar > div {
+        display: flex;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 5px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+
+        padding: 6px 8px;
+    }
+
+    .container {
+        width: 94%;
+
+        margin-top: 22px;
+    }
+
+    .post,
+    .card {
+        padding: 17px;
+
+        border-radius: 11px;
+    }
+
+    input[type="text"] {
+        width: 100%;
+
+        margin-bottom: 9px;
+    }
+
+    textarea {
+        font-size: 14px;
+    }
+
+    button {
+        padding: 9px 14px;
+    }
+
+    .auth-page {
+        padding: 15px;
+    }
+
+    .auth-container {
+        width: 100%;
+        max-width: 410px;
+        padding: 28px 22px;
+    }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 400px) {
+
+    .navbar .brand {
+        font-size: 18px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+    }
+
+    .container {
+        width: 96%;
+    }
+
+    .card,
+    .post {
+        padding: 14px;
+    }
+
+    .auth-container {
+        padding: 25px 18px;
+    }
+
+}

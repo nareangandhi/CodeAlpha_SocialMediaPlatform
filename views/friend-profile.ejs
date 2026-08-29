@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= user.username %> - Profile</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <h2>CodeAlpha Social</h2>
+
+        <div>
+
+            <a href="/home">
+                🏠 Home
+            </a>
+
+            <a href="/friends">
+                👥 Friends
+            </a>
+
+            <a href="/profile">
+                👤 My Profile
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROFILE -->
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>👤 Profile</h2>
+
+            <hr>
+
+
+            <!-- PROFILE IMAGE -->
+
+            <% if (user.profile_image) { %>
+
+                <img
+                    src="/uploads/<%= user.profile_image %>"
+                    alt="Profile Picture"
+                    style="
+                        width:120px;
+                        height:120px;
+                        border-radius:50%;
+                        object-fit:cover;
+                    "
+                >
+
+            <% } else { %>
+
+                <div style="
+                    width:120px;
+                    height:120px;
+                    border-radius:50%;
+                    background:#1877f2;
+                    color:white;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:45px;
+                ">
+                    👤
+                </div>
+
+            <% } %>
+
+
+            <br><br>
+
+
+            <!-- USERNAME -->
+
+            <h2>
+                <%= user.username %>
+            </h2>
+
+
+            <!-- EMAIL -->
+
+            <p>
+                <strong>Email:</strong>
+                <%= user.email %>
+            </p>
+
+
+            <br>
+
+
+            <!-- BIO -->
+
+            <p>
+                <strong>Bio:</strong>
+
+                <span>
+                    <%= user.bio || "No bio added yet." %>
+                </span>
+            </p>
+
+
+            <br>
+
+
+            <!-- BACK BUTTON -->
+
+            <a href="/friends">
+
+                <button type="button">
+                    ⬅️ Back to Friends
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

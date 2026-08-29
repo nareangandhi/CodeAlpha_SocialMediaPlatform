@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Friend Requests - CodeAlpha Social</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <h2>CodeAlpha Social</h2>
+
+        <div>
+            <a href="/home">🏠 Home</a>
+            <a href="/users">🔍 Find Users</a>
+            <a href="/profile">👤 Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>🤝 Friend Requests</h2>
+
+            <hr>
+
+            <% if (requests.length === 0) { %>
+
+                <p>No pending friend requests.</p>
+
+            <% } else { %>
+
+                <% requests.forEach(request => { %>
+
+                    <div style="
+                        border:1px solid #ddd;
+                        padding:15px;
+                        margin-bottom:15px;
+                        border-radius:10px;
+                    ">
+
+                        <h3>
+                            👤 <%= request.username %>
+                        </h3>
+
+                        <p>
+                            <%= request.email %>
+                        </p>
+
+                        <form
+                            action="/accept-friend-request/<%= request.id %>"
+                            method="POST"
+                        >
+
+                            <button type="submit">
+                                ✅ Accept
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                <% }) %>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

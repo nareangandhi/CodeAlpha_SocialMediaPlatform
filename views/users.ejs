@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Users - CodeAlpha Social</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <h2>CodeAlpha Social</h2>
+
+        <div>
+            <a href="/home">🏠 Home</a>
+            <a href="/profile">👤 Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </div>
+
+
+    <!-- USERS -->
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>🔍 Find Users</h2>
+
+            <hr>
+
+            <% if (users.length === 0) { %>
+
+                <p>No other users found.</p>
+
+            <% } else { %>
+
+                <% users.forEach(otherUser => { %>
+
+                    <div style="
+                        border:1px solid #ddd;
+                        padding:15px;
+                        margin-bottom:15px;
+                        border-radius:10px;
+                    ">
+
+                        <h3>
+                            👤 <%= otherUser.username %>
+                        </h3>
+
+                        <p>
+                            <%= otherUser.email %>
+                        </p>
+
+                        <form
+                            action="/send-friend-request/<%= otherUser.id %>"
+                            method="POST"
+                        >
+
+                            <button type="submit">
+                                ➕ Add Friend
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                <% }) %>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
